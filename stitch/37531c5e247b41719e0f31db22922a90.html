@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Status Page - Status Refresh Utility</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-secondary": "#003824",
+                        "surface-dim": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "background": "#0b1326",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#283044",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#00311f",
+                        "secondary-container": "#00a572",
+                        "surface-tint": "#c6c6c7",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary-fixed": "#1a1c1c",
+                        "on-primary": "#2f3131",
+                        "tertiary": "#ffffff",
+                        "on-tertiary-container": "#0060ce",
+                        "on-primary-fixed-variant": "#454747",
+                        "on-tertiary": "#002e6a",
+                        "on-surface": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "inverse-primary": "#5d5f5f",
+                        "surface": "#0b1326",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#4edea3",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline": "#8e9192",
+                        "on-background": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#c4c7c8",
+                        "primary-container": "#e2e2e2",
+                        "tertiary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-primary-container": "#636565",
+                        "on-error": "#690005",
+                        "primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "inverse-surface": "#dae2fd",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444748",
+                        "tertiary-container": "#d8e2ff",
+                        "on-secondary-fixed": "#002113"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md" data-surface-id="SURF_STATUS_PAGE">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-headline-sm text-headline-sm flex justify-between items-center w-full px-margin-desktop h-16 max-w-full mx-auto border-b border-outline-variant dark:border-outline-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">
+            Status Refresh Utility
+        </div>
+<div class="flex items-center gap-md">
+<button aria-label="Settings" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button aria-label="Help" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="A small, circular avatar portrait of a professional system administrator in a high-tech control room environment, dramatic lighting, sharp focus, futuristic tech aesthetic, deep blues and glowing whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK28zIMmvoKLlynefWDIV2lReMnLOfSt5HIbXbgIq0FlanJmcHUYz9hCW2d2PZCCW6XhQ9OkQemx1sCm4Gzu0a29ZthRKfFld1aYxpTjunUT3ImGDJeNGMUIrqWdcw8h_Zdw_7jAUY2fhaDExp-MKMEL2CUcgBExs4zwLLGvrHt45-cXwTDpJZsMNnFlpSCKitpeZeI8zC_x3BWCWpwzjwE-wYchqF5lS2NbJYtULHqcvy22n24Iv1Xgni9GSmBAgN20vro2DBc5pB"/>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center p-gutter md:p-margin-desktop">
+<!-- Utility Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg w-full max-w-md flex flex-col items-center text-center gap-lg">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-4xl text-secondary">sync</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg mb-sm">System Status</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Manually trigger a deep refresh of all core utility status endpoints.
+                </p>
+</div>
+<div class="hidden w-full bg-surface-container border border-outline-variant rounded-lg p-md flex flex-col gap-sm" id="status-container">
+<div class="flex justify-between items-center w-full border-b border-outline-variant pb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">STATUS MESSAGE</span>
+<span aria-label="Status refreshed" class="font-body-md text-body-md text-on-surface" id="status-text" role="status">Status refreshed</span>
+</div>
+<div class="flex justify-between items-center w-full">
+<span class="font-label-md text-label-md text-on-surface-variant">SYSTEM STATE</span>
+<span aria-label="refreshed" class="font-label-sm text-label-sm bg-secondary-container/20 text-secondary px-2 py-1 rounded-sm uppercase" id="status-value" role="status">refreshed</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-sm mt-md" data-action="ACT_REFRESH" id="refresh-btn">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                Refresh Status
+            </button>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const refreshBtn = document.getElementById('refresh-btn');
+            const statusContainer = document.getElementById('status-container');
+            const icon = refreshBtn.querySelector('.material-symbols-outlined');
+
+            // Load state from localStorage
+            const loadState = () => {
+                const isRefreshed = localStorage.getItem('status_refreshed');
+                if (isRefreshed === 'true') {
+                    statusContainer.classList.remove('hidden');
+                }
+            };
+
+            // Initial load
+            loadState();
+
+            // Refresh action
+            refreshBtn.addEventListener('click', () => {
+                // Visual feedback
+                icon.classList.add('animate-spin');
+                refreshBtn.classList.add('opacity-80');
+                
+                // Simulate network request
+                setTimeout(() => {
+                    icon.classList.remove('animate-spin');
+                    refreshBtn.classList.remove('opacity-80');
+                    
+                    // Save state and update UI
+                    localStorage.setItem('status_refreshed', 'true');
+                    statusContainer.classList.remove('hidden');
+                }, 600); // Small delay for UX
+            });
+        });
+    </script>
+</body></html>
